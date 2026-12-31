@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P1 厂房 · 轻量化数字孪生演示</title><meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../vendor/Cesium/Widgets/widgets.css">
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./viewer.css">
+  <link rel="stylesheet" href="./lite.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg></span>
+      <div><h1>空间图层管理</h1><p>P1 厂房 · 演示数据</p></div>
+    </div>
+    <nav class="app-nav" aria-label="演示导航">
+      <a class="compare-link" href="../../">画面对比</a>
+      <a href="./index.html?floor=1f&amp;mode=section&amp;object=AL-1F-04">1F 温度报警</a>
+      <a href="./index.html?floor=3f&amp;mode=section&amp;object=AL-3F-02">3F 气体报警</a>
+    </nav>
+    <div class="toolbar">
+      <label id="qbox" class="building">画质<select id="quality" aria-label="画质"><option value="auto">自动精细化</option><option value="lite">仅轻量模型</option><option value="original">分区精细模型</option></select></label>
+      <nav class="views" aria-label="楼层">
+        <button type="button" data-floor="1f" aria-pressed="true">1F</button>
+        <button type="button" data-floor="2f" aria-pressed="false">2F</button>
+        <button type="button" data-floor="3f" aria-pressed="false">3F</button>
+      </nav>
+      <nav class="views" aria-label="地图模式">
+        <button type="button" data-mode="2d" aria-pressed="true">2D 俯视</button>
+        <button type="button" data-mode="section" aria-pressed="false">2.5D 剖切</button>
+      </nav>
+    </div>
+
+  </header>
+  <div class="workspace"><button type="button" id="dismiss" aria-label="收起图层"></button>
+    <aside class="sidebar" aria-labelledby="layers-title">
+      <div class="sidebar-top">
+        <label class="search" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" autocomplete="off" placeholder="搜索编号、名称或人员"></label>
+        <div id="search-results" class="search-results" hidden></div>
+        <div class="layer-heading"><h2 id="layers-title">图层管理</h2><div><button id="show-all" type="button">全部显示</button><button id="hide-all" type="button">全部隐藏</button></div></div>
+      </div>
+      <div id="layers" class="layers"></div>
+      <div class="sidebar-bottom"><i></i><span>演示数据</span><span>仅用于展示</span></div>
+    </aside>
+    <main id="map" tabindex="0" aria-label="P1 楼层地图。方向键移动，加减键缩放，0 键复位。" data-ready="false">
+      <div id="scene" aria-hidden="true"></div>
+      <canvas id="overlay" aria-hidden="true"></canvas>
+      <div class="map-caption">
+        <button id="panel-toggle" type="button" aria-expanded="true" aria-controls="layers" title="显示或隐藏图层面板">☰</button>
+        <div><strong id="map-title">生产厂房 P1 · 1F</strong><span id="summary">1F · A 风格 170° 正面俯视</span></div>
+      </div>
+      <div class="loading" id="loading" role="status"><span id="loading-text">正在加载楼层底图</span><button id="retry" type="button" hidden>重试</button></div>
+      <div class="detail" id="detail" hidden></div>
+      <div id="tooltip" role="tooltip" hidden></div>
+      <div class="hint"><p id="map-count">0 个对象</p><p class="mouse">拖拽平移 · 滚轮缩放</p><p class="touch">单指平移 · 双指缩放</p><div id="credits"></div></div>
+      <div class="controls" aria-label="地图操作">
+        <nav class="views" aria-label="查看范围"><button data-view="full" type="button" disabled>全层</button><button data-view="equipment" type="button" disabled>局部</button></nav>
+        <button class="zoom" id="in" type="button" aria-label="放大" title="放大" disabled>+</button>
+        <button class="zoom" id="out" type="button" aria-label="缩小" title="缩小" disabled>−</button>
+        <button id="reset" type="button" title="复位当前视角" disabled>复位</button>
+      </div>
+    </main>
+  </div>
+  <dialog id="preview"><div class="preview-head"><h2>摄像头预览</h2><button type="button" id="close-preview" aria-label="关闭预览">×</button></div><div class="preview-image"><canvas id="preview-canvas" width="700" height="392"></canvas><span>模拟静态画面</span></div><p id="preview-description"></p></dialog>
+  <script type="module" src="./main.js"></script>
+  <script type="module">
+    const media=matchMedia('(max-width:700px)'),panel=document.querySelector('.workspace'),toggle=document.querySelector('#panel-toggle');
+    function sync(){panel.classList.toggle('panel-hidden',media.matches);toggle.setAttribute('aria-expanded',String(!media.matches));}
+    media.addEventListener('change',sync);sync();
+    document.querySelector('#search').addEventListener('keydown',e=>{if(e.key==='Enter' && media.matches && !panel.classList.contains('panel-hidden') && document.querySelector('#search-results [data-object]')) toggle.click();});
+    document.querySelector('#dismiss').onclick=()=>toggle.click();
+    panel.addEventListener('click',e=>{if(media.matches && !panel.classList.contains('panel-hidden') && e.target.closest('[data-object]')) toggle.click();});
+  </script>
+</body>
+</html>

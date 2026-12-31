@@ -1,0 +1,50 @@
+:root {
+  font: 14px/1.4 "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  color-scheme: light;
+  color: #23363a;
+  background: #e4ebef;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 9px; padding: 11px 22px; background: #f5f7f6; border-bottom: 1px solid #d6dddb; }
+h1 { margin: 0; font-size: 19px; line-height: 1.2; white-space: nowrap; }
+header p { margin: 4px 0 0; color: #55686c; font-size: 11px; white-space: nowrap; }
+button { border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+button:disabled { cursor: default; opacity: .58; }
+button:focus-visible, main:focus-visible { outline: 2px solid #29776a; outline-offset: -2px; }
+.toolbar { display: flex; gap: 8px; align-items: center; }
+.views { display: flex; gap: 3px; padding: 3px; border-radius: 8px; background: #e8eeec; }
+.views button { padding: 6px 10px; border-radius: 5px; font-size: 13px; white-space: nowrap; }
+.views button:not(:disabled):hover { background: #d8e8e2; }
+.views button[aria-pressed="true"] { background: #295e55; color: #fff; }
+main { position: relative; isolation: isolate; overflow: hidden; cursor: grab; touch-action: none; }
+main.dragging { cursor: grabbing; }
+#scene, #scene .surface, #scene .cesium-widget, #scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#scene .plan-image { position: absolute; inset: 0 auto auto 0; display: block; transform-origin: top left; max-width: none; pointer-events: none; user-select: none; }
+#map[data-mode="2d"] { background: #abb1b5; }
+#map[data-mode="2d"] #credits { display: none; }
+.hint, .controls, .loading { position: absolute; z-index: 2; background: #f6f8f7f5; border: 1px solid #d4ddda; border-radius: 8px; }
+.hint { bottom: 16px; left: 16px; display: flex; align-items: baseline; gap: 9px; padding: 7px 9px; font-size: 11px; color: #42595e; cursor: default; }
+.hint p { margin: 0; }
+.hint .touch { display: none; }
+#credits { position: static; display: flex; align-items: baseline; padding-left: 8px; border-left: 1px solid #cbd7d4; }
+#credits .cesium-widget-credits { position: static; color: #42595e; text-shadow: none; font-size: 10px; }
+#credits .cesium-credit-textContainer, #credits .cesium-credit-textContainer a { color: #42595e; text-shadow: none; font-size: 10px; }
+.controls { bottom: 16px; right: 16px; display: grid; overflow: hidden; }
+.controls button { width: 44px; height: 39px; color: #294c47; }
+.controls button:not(:disabled):hover { background: #e1ebe7; }
+.controls .zoom { font-size: 20px; }
+.controls .reset { font-size: 12px; border-top: 1px solid #d4ddda; }
+.loading { display: flex; align-items: center; gap: 7px; top: 16px; left: 50%; transform: translateX(-50%); padding: 9px 11px; width: max-content; max-width: calc(100% - 20px); cursor: default; }
+.loading button { border-radius: 5px; background: #e0eeea; color: #254e47; padding: 5px 8px; white-space: nowrap; }
+@media (pointer: coarse) { .hint .touch { display: block; } .hint .mouse { display: none; } }
+@media (max-width: 520px) {
+  header { padding: 9px 8px; display: grid; }
+  .toolbar { flex-wrap: wrap; gap: 5px; }
+  h1 { font-size: 15px; }
+  header p { font-size: 10px; }
+  .views button { padding: 6px 5px; font-size: 11px; }
+  .hint { bottom: 8px; left: 8px; }
+  .controls { bottom: 8px; right: 8px; }
+}
