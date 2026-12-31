@@ -139,10 +139,20 @@ const fieldsFor={
   work:row=>[['作业类型',row.category],['许可单号',row.permitNumber||null],['作业位置',row.location],['负责人',row.owner],['作业人数',row.crew],['开始时间',row.startsAt],['结束时间',row.endsAt],['风险等级',row.riskLevel]],
 };
 const entry = row=>`<button type="button" class="result" data-object="${row.id}">${escape(row.name)}<small>${row.id} · ${byType.get(row.type).name} · ${level(row)}</small></button>`;
+function syncWorkshopLink(key){
+  const link=document.querySelector('.workshop-link');
+  if(!link)return;
+  const query=alarmEvents.some(e=>e.deviceId===key)
+    ? 'object='+encodeURIComponent(key)
+    : 'view=floor&floor='+state().floor.level[0];
+  link.href='../../workshop/?'+query;
+}
+syncWorkshopLink();
 function showDetails(rows){
   shown=rows;
   const detail=$('detail');
   options.selected=rows.length===1?rows[0].id:null;
+  syncWorkshopLink(options.selected);
   detail.hidden=!rows.length;
   if(!rows.length){
     detail.replaceChildren();

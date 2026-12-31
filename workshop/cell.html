@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffffff">
+<title>P1 生产车间 · 三楼运行演示 | ZiYor</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="screen.css">
+<link rel="preload" href="assets/bay.bin" as="fetch" crossorigin><script>
+const params=new URLSearchParams(location.search);
+const reducedDevice=(navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4;
+window.initialQuality=['auto','eco','sharp'].includes(params.get('quality'))?params.get('quality'):(reducedDevice?'eco':'auto');
+const asset=params.get('view')==='floor'?'hall.bin':window.initialQuality==='eco'?'cell-low.glb':'cell.glb';
+const pre=document.createElement('link');pre.rel='preload';pre.as='fetch';pre.crossOrigin='anonymous';pre.href='assets/'+asset;document.head.appendChild(pre);
+</script>
+</head>
+<body>
+<header>
+  <div class="brand"><b><i data-icon="Factory"></i></b><h1>P1 生产车间</h1><span class="divider"></span><strong>3F</strong><span class="demo">模拟运行</span></div>
+  <nav><a href="../app/hse-demo/index.html?floor=3f&amp;mode=section"><i data-icon="Layers"></i>楼层地图</a><a href="../"><i data-icon="Columns2"></i>画面对比</a><button id="help" aria-label="演示说明" title="演示说明"><i data-icon="CircleHelp"></i></button></nav>
+</header>
+<main id="main">
+ <div id="view" tabindex="0" aria-label="P1 三楼模型。左键旋转，右键平移，滚轮缩放。双击设备查看细节。"></div>
+ <div class="curtain" id="loading" role="status"><div><span class="spinner"></span><strong id="loadMsg">载入三楼设备区</strong><span id="loadNote">P1 生产车间</span><div class="progress"><b></b></div><div class="rescue"><a href="../app/hse-demo/index.html?floor=3f&amp;mode=2d">打开二维地图</a><button id="retry">重新加载</button></div></div></div>
+ <section class="readout glass" id="stats">
+  <div class="name"><h2 id="subject">转运工位 A03</h2><span id="state" role="status">运行中</span><button id="fold" title="收起运行数据" aria-label="收起运行数据" aria-expanded="true"><i data-icon="ChevronUp"></i></button></div>
+  <div class="expand"><div class="body">
+    <div id="metrics"><div><small id="m1">完成转运</small><div><b id="quantity">0</b> <span id="u1">件</span></div></div><div><small id="m2">运行节拍</small><div><b id="rate">10</b> <span id="u2">秒/件</span></div></div></div>
+    <div class="track" aria-hidden="true"><b id="bar"></b></div>
+    <div class="line"><span id="phase">输送带进料</span><time id="elapsed">00:00</time></div>
+    <div id="alarmText" role="alert" hidden>模拟传感器检测到堵料。输送带和机械臂已暂停，演示复位后从中断位置继续。</div>
+    <button id="alarm"><i data-icon="TriangleAlert"></i><span>模拟堵料</span></button>
+  </div></div>
+ </section>
+ <div class="options">
+  <label class="glass quality" title="按设备性能选择画质"><i data-icon="SlidersHorizontal"></i><select id="quality" aria-label="画质"><option value="auto">自动画质</option><option value="sharp">精细画质</option><option value="eco">省资源</option></select><i data-icon="ChevronDown"></i></label>
+  <div class="glass tools"><button id="in" title="放大" aria-label="放大"><i data-icon="Plus"></i></button><button id="out" title="缩小" aria-label="缩小"><i data-icon="Minus"></i></button><hr><button id="reset" aria-label="复位当前视角" title="复位当前视角"><i data-icon="LocateFixed"></i></button><button id="wide" aria-label="切换全屏" title="切换全屏"><i data-icon="Maximize"></i></button></div>
+ </div>
+ <button id="homepin" hidden><i data-icon="ScanLine"></i>A03 运行区</button>
+ <div id="notice" role="status" class="glass"></div>
+ <div class="dock glass">
+   <div class="playback"><button id="play" aria-label="暂停模拟" title="暂停模拟"><i data-icon="Pause"></i></button><button id="speed" title="切换模拟速度" aria-label="切换模拟速度">1×</button></div>
+   <div class="tabs" role="group" aria-label="观察视角">
+    <button data-cam="line" aria-pressed="true"><i data-icon="Workflow"></i>产线</button>
+    <button data-cam="arm" aria-pressed="false"><i data-icon="Orbit"></i>机械臂</button>
+    <button data-cam="machine" aria-pressed="false"><i data-icon="ScanLine"></i>设备近景</button>
+    <button data-cam="cart" aria-pressed="false"><i data-icon="Route"></i>跟车</button>
+    <button data-cam="floor" aria-pressed="false"><i data-icon="Layers"></i>全层</button>
+   </div>
+ </div>
+ <div class="foot"><span id="level">准备加载</span><span id="tip">双击设备放大</span></div>
+ <div id="credit">ZiYor</div>
+</main>
+<dialog id="intro">
+ <form method="dialog"><h2>三楼运行演示</h2><button autofocus aria-label="关闭"><i data-icon="X"></i></button></form>
+ <p>P1 厂房、设备排布和贴图来自提供的三维模型。为展示空间内的生产过程，另加了转运工位、机械臂、输送带和两台搬运车。报警、计数和节拍均为模拟数据，未连接工厂控制系统。</p>
+ <h3>观察细节</h3><p>拖动旋转，右键拖动平移，滚轮或双指缩放。双击设备可移近查看。镜头靠近时，当前分区自动加载精细几何。点“产线”回到演示工位。</p>
+ <h3>查看异常</h3><p>点“模拟堵料”定位到工位，查看停机和告警灯。点“模拟复位”恢复。跟车视角会随搬运车沿通道移动。</p>
+ <h3>低配置电脑</h3><p>选择“省资源”降低像素数、帧率和工位模型精度。浏览器无法显示三维时可查看 <a href="../app/hse-demo/index.html?floor=3f&amp;mode=2d">二维楼层地图</a>。原演示与第一版轻量地图的同机测试见 <a href="../">画面对比</a>。</p>
+</dialog>
+<script type="module" src="line.js"></script>
+</body>
+</html>

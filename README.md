@@ -1,6 +1,51 @@
-# P1 车间运行演示
+# P1 三层厂房工艺演示
 
-[进入三楼工位](https://lzehao63-svg.github.io/p1-twin-demo/workshop/)　·　[省资源模式](https://lzehao63-svg.github.io/p1-twin-demo/workshop/?quality=eco)　·　[原模型设备近景](https://lzehao63-svg.github.io/p1-twin-demo/workshop/?view=machine)　·　[29 秒录屏](https://lzehao63-svg.github.io/p1-twin-demo/workshop/tour.mp4)　·　[下载离线文件与查看对比](https://lzehao63-svg.github.io/p1-twin-demo/)
+[全厂运行](https://lzehao63-svg.github.io/p1-twin-demo/workshop/)　·　[跟车看工艺](https://lzehao63-svg.github.io/p1-twin-demo/workshop/?view=follow)　·　[省资源模式](https://lzehao63-svg.github.io/p1-twin-demo/workshop/?quality=eco)　·　[实机录屏](https://lzehao63-svg.github.io/p1-twin-demo/workshop/plant-tour.mp4)　·　[下载离线版与查看画面对比](https://lzehao63-svg.github.io/p1-twin-demo/)
+
+![三层厂房与同一时刻的焊装、涂装和合装画面](workshop/plant-poster.jpg)
+
+P1 三层建筑与静态设备来自同一套三维样本。示例用一条模拟汽车产线串联三层。工艺在各楼层的分布、两个提升机位置、车辆和机械动作均为演示设定。设备名称、工艺参数、节拍、报警及复检阈值均未经现场确认。页面不控制设备，未接入生产数据。
+
+## 跟同一辆车走完全程
+
+1. 点“跟车看工艺”。按模拟 VIN 跟车，经过 15 个环节。底部工序条可以直接跳到指定位置。每站 60 模拟秒，10 倍速约 90 秒走完全程。点左下角倍速改成 30 倍，约 30 秒走完。
+2. 点“一车一档”查看入站时间、停留时长和工艺记录。可按模拟 VIN 或车辆尾号查询本次打开后最近 250 辆车。跟车下线时会保留这辆车的档案入口。
+3. 点“模拟异常”选择夹头打开超时或漆膜偏薄。上游暂停，已进入下游的车辆继续。漆检可从单车档案追溯槽温、pH、色漆流量和烘干温度。复位或模拟返修复检后在原记录追加处置结果。弹窗打开时暂停模拟时钟。
+4. 从顶部切换楼层。点“整线”看全段，点“搬运车”看转运。三层各有 6 台沿设定通道运行的模拟搬运车。全厂右侧三个窗口由同一场景实时绘制，省资源模式和窄屏会收起。
+5. 选择“原设备”，点“下一处”切换近景。双击聚焦，滚轮或双指缩放，拖动旋转，右键平移。画质菜单可切换自动、精细和省资源。右上角铃铛可查看原应急样本的一楼温度报警和三楼气体报警，二维、三维按同一编号定位。
+
+| 楼层 | 演示工艺 | 设备近景 |
+| --- | --- | --- |
+| 一楼 | 来料 → 定位 → 焊装 → 焊检 → 提升至二楼 | [罐体、管路与泵组](https://lzehao63-svg.github.io/p1-twin-demo/workshop/?floor=1&view=machine) |
+| 二楼 | 前处理 → 喷涂 → 烘干 → 漆检 → 提升至三楼 | [成排设备、配电柜](https://lzehao63-svg.github.io/p1-twin-demo/workshop/?floor=2&view=machine) |
+| 三楼 | 内饰 → 底盘合装 → 拧紧 → 加注 → 终检下线 | [操作面板与机组](https://lzehao63-svg.github.io/p1-twin-demo/workshop/?floor=3&view=machine) |
+
+## 全厂版首屏实测
+
+| 场景 | 首屏资源量 | 就绪中位数 | 短时渲染帧率 |
+| --- | ---: | ---: | ---: |
+| 三层总览 · 自动 | 6.89 MiB | 0.69 秒 | 20.0 |
+| 三层总览 · 省资源 | 2.19 MiB | 0.59 秒 | 20.0 |
+| 跟车 · 首站 | 2.64 MiB | 0.62 秒 | 30.2 |
+| 一楼全层 | 2.64 MiB | 0.60 秒 | 30.2 |
+| 二楼全层 | 2.20 MiB | 0.59 秒 | 30.2 |
+| 三楼全层 | 3.94 MiB | 0.64 秒 | 30.2 |
+| 原包三楼地图 | 107.11 MiB | 6.19 秒 | — |
+| 三层总览 · 模拟受限 | 2.19 MiB | 2.81 秒 | 20.0 |
+
+[24 次记录](workshop/plant-trials.csv) 采用本机 HTTP、Apple M5 Pro、48 GB、Chrome 159、Metal、1920 × 1080、DPR 1。每轮为每个场景新建独立浏览器上下文，共 3 轮，取中位数。资源量为页面和资源响应正文之和。原包按地图就绪后两帧计时，全厂版按遮罩消失后两帧计时。帧率为就绪 0.75 秒后约两秒内的绘制次数折算。为控制资源消耗，总览和单层画面采用不同的帧率上限。跟车首屏只加载起点附近，后续楼层和精细分区另计。
+
+受限场景单独采用 1366 × 768、模拟 4 核、CPU 降速 4 倍、10 Mbps 下行、60 毫秒延迟。浏览器自动选择省资源模式。该结果仅供估算，低配置 Windows 终端和公网环境需另测。原包与全厂版的视角、图层和近景加载范围不同。下文同视角画面对比仅适用于原版和首版楼层地图。
+
+## 模型加载与离线使用
+
+- 保留原模型的空间位置。各层按 8 × 8 网格划分，跨区构件单列。远景使用简化网格和烘入的顶点色，原设备近景按相机位置补充精细几何和贴图。工艺视角会剖开遮挡物，楼层间距为展示需要做了调整。
+- [离线单文件](workshop/Plant-offline.html) 约 42.1 MiB，下载后可用 Chrome 或 Edge 打开。内含三层总览、二维图、完整模拟流程、14 个精细分区，覆盖 9 个设备近景及两处报警。其余区域显示总览。外部网页和更多精细分区需要联网。浏览器无法开启 WebGL 2 时可查看二维运行图。
+- [工艺与节拍](workshop/src/process.js)、[设备和搬运车](workshop/src/equipment.js)、[模型调度](workshop/src/building.js)、[车辆档案](workshop/src/journal.js) 和 [交互入口](workshop/src/plant.js) 由 esbuild 打包到 workshop/plant.js。渲染使用 Three.js，模型简化与几何压缩沿用 meshoptimizer 和 Draco，图标使用 Lucide。仓库内附第三方许可。
+
+## 旧版三楼 A03 工位
+
+[进入三楼工位](https://lzehao63-svg.github.io/p1-twin-demo/workshop/cell.html)　·　[省资源模式](https://lzehao63-svg.github.io/p1-twin-demo/workshop/cell.html?quality=eco)　·　[原模型设备近景](https://lzehao63-svg.github.io/p1-twin-demo/workshop/cell.html?view=machine)　·　[29 秒录屏](https://lzehao63-svg.github.io/p1-twin-demo/workshop/tour.mp4)　·　[下载离线文件与查看对比](https://lzehao63-svg.github.io/p1-twin-demo/)
 
 ![三楼 A03 模拟转运工位](workshop/poster.png)
 
@@ -14,7 +59,7 @@
 | --- | ---: | ---: |
 | 原版三楼地图 | 107.11 MiB | 6.30 秒 |
 | 首版轻量三楼地图 | 21.95 MiB | 1.16 秒 |
-| [运行版三楼总览](https://lzehao63-svg.github.io/p1-twin-demo/workshop/?view=floor) | 4.69 MiB | 0.40 秒 |
+| [运行版三楼总览](https://lzehao63-svg.github.io/p1-twin-demo/workshop/cell.html?view=floor) | 4.69 MiB | 0.40 秒 |
 | 运行版 A03 自动画质 | 4.68 MiB | 0.56 秒 |
 | 运行版 A03 省资源模式 | 2.88 MiB | 0.41 秒 |
 
@@ -27,7 +72,7 @@
 - 采用 [Three.js](https://github.com/mrdoob/three.js) 和 [Draco](https://github.com/google/draco) 解码并绘制。沿用分区加载与相同材质的刚体部件合并方式。三楼按 26 米网格划分为 64 区，另有跨区组。总览用 [meshoptimizer](https://github.com/zeux/meshoptimizer) 减面并烘入顶点色，共 862,998 个三角面，几何数据约 4.00 MB。
 - 用 [glTF Transform](https://github.com/donmccurdy/glTF-Transform) 复测上一版三楼相同总览文件。输入 14.92 MB，几何重编码后 Draco 11.79 MB、Meshopt 25.47 MB，继续减面再用 Draco 8.76 MB。这里是文件字节数，以十进制 MB 计量，未计入网页及网络传输压缩。
 - A03 所在分区默认保留 301,999 个三角面，选择性转码纹理并重新量化后模型与贴图合计 3.17 MB。省资源模式为 124,843 个三角面和 1.28 MB。在线版靠近其他区域时补充相应的精细分区，内存中限制保留的最近分区数。
-- [单文件离线体验](workshop/P1-offline.html) 可在对比页下载后用 Chrome 或 Edge 打开，包含模拟运行、A03 精细分区、三楼总览和内置二维底图。其他区域的精细模型及其他楼层可在完整版查看。渲染器需要 WebGL 2，关闭 WebGL 的浏览器可打开二维底图。
+- [单文件离线体验](workshop/P1-offline.html) 可另存到本机用 Chrome 或 Edge 打开，包含模拟运行、A03 精细分区、三楼总览和内置二维底图。其他区域的精细模型及其他楼层可在完整版查看。渲染器需要 WebGL 2，关闭 WebGL 的浏览器可打开二维底图。
 - 运行版源码位于 [workshop/src](workshop/src)，运行时使用 three 0.180.0 和 lucide 0.545.0，通过 esbuild 0.25.10 打包。依赖许可见 [Three.js](workshop/LICENSE-three.txt)、[Draco](workshop/decoder/LICENSE.txt)、[Lucide](workshop/LICENSE-lucide.txt)。
 
 ## 楼层地图与首轮同视角对比

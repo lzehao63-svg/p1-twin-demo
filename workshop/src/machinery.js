@@ -193,3 +193,6 @@ export function buildMachines(scene){
  update(0,false);
  return {factory,tip,machine,track,update};
 }
+
+// Shared geometry is used by the three-floor demonstrator too.
+export {box,mesh,cy,lit,mat,merge,stamp,group,robot,shuttle,pad,cable,dark,rim,black,alu,bright,orange,ochre,yellow,blue};
