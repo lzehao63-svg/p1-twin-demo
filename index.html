@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="在线查看 P1 三层厂房，体验二维、剖切视图和模拟报警定位，拖动分隔线对比优化前后的同视角画面。">
+<meta property="og:title" content="P1 厂房轻量化数字孪生">
+<meta property="og:description" content="三层厂房交互演示、模拟报警定位、轻量化性能与画面实测">
+<link rel="preload" as="image" href="review/3F-lite.png">
+<link rel="preload" as="image" href="review/3F-original.png">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>P1 厂房数字孪生 | 轻量化演示与对比</title>
+<link rel="icon" href="data:,">
+<style>:root{--ink:#13223a;--blue:#125ade;--muted:#596b83;--line:#dee5ef;--bg:#f5f8fc;--ease:cubic-bezier(.23,.82,.27,1);color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#fff;font-variant-numeric:tabular-nums}h1,h2,h3,p{margin:0}
+a,button{color:inherit;font:inherit;border:0;text-decoration:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;padding:0;transition:color .18s,transform .2s var(--ease),background-color .2s,border-color .2s,box-shadow .22s}a:hover,button:hover{color:var(--blue);transform:translateY(-1px)}button:active,a:active{transform:scale(.97)}:focus-visible{outline:3px solid #518bfa;outline-offset:3px}
+[hidden]{display:none!important}svg{width:17px;height:17px;flex-shrink:0;stroke-width:1.85}
+.shell{width:min(1450px,92%);margin:0 auto}
+header{border-bottom:1px solid var(--line);background:#fff}
+.nav,.logo,nav,.intro,.row,.tabs,.picker,.actions,.caption,.launch,.runtime,.line,.readout,footer,summary,.caption span{display:flex;align-items:center}
+.nav,.intro,.row,.picker,.caption,.line,.launch,.readout,footer,summary{justify-content:space-between}
+.nav{height:72px}.logo{gap:10px}.logo i{background:#135fde;color:white;border-radius:10px;width:35px;height:35px;display:grid;place-items:center}.logo svg{width:23px;height:23px}.logo b{font-size:23px;letter-spacing:-.6px}.logo span{margin-left:8px;border-left:1px solid var(--line);padding-left:17px;color:var(--muted);font-size:14px}nav{gap:28px;font-size:14px}.quiet{color:var(--muted)}.action{padding:10px 17px;border-radius:10px;border:1px solid #d2ddea;font-weight:550;font-size:14px}.action:hover{border-color:#9dbdf9;box-shadow:0 4px 12px #1451ad0d}.primary{background:var(--blue);border-color:var(--blue);color:white}.primary:hover{color:white;background:#0848bd;box-shadow:0 5px 14px #0848bd25}
+.intro{gap:18px;padding:31px 0 25px}.intro h1{font-size:clamp(26px,2.4vw,37px);font-weight:680;letter-spacing:-.6px}.intro p{margin-top:6px;color:var(--muted);font-size:15px}.intro strong{font-weight:620;color:var(--ink)}.intro .action{white-space:nowrap}
+.picker{margin-bottom:14px;gap:15px}.tabs{padding:4px;background:#eef2f8;border-radius:11px;gap:3px}.tabs button,.actions button{font-size:14px;font-weight:530;line-height:1;padding:12px 18px;border-radius:8px;white-space:nowrap;color:#49607b}.tabs button:hover,.actions button:hover{color:var(--blue);background:#fff9}.tabs button[aria-pressed="true"]{color:var(--blue);background:white;box-shadow:0 2px 5px #26395a15}.actions{gap:6px}.actions button{border:1px solid var(--line);padding:10px 12px}.actions button[aria-pressed="true"]{color:var(--blue);background:#eef4ff;border-color:#afcafa}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,26vw,370px);gap:22px;align-items:stretch}.pictures{display:flex;flex-direction:column;justify-content:center;min-width:0}.viewport{position:relative;background:#e4ebef;display:grid;place-items:center;border-radius:15px;overflow:hidden;isolation:isolate;flex:1}.reveal{position:relative;width:100%;aspect-ratio:1636/1013;--cut:50%;overflow:hidden}.reveal.ui{aspect-ratio:16/9}.reveal img{display:block;width:100%;height:100%;position:absolute;inset:0;user-select:none;pointer-events:none}.reveal #left{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}.seam{position:absolute;top:0;bottom:0;left:var(--cut);pointer-events:none;width:2px;background:white;transform:translateX(-50%);box-shadow:0 0 5px #071d4f50;display:grid;place-content:center}.seam span{width:43px;height:43px;border-radius:100%;background:#fff;color:var(--blue);display:grid;place-items:center;box-shadow:0 2px 11px #0a29453d;transition:transform .24s var(--ease)}.seam svg{width:24px;height:24px}.reveal:hover .seam span{transform:scale(1.07)}.reveal:active .seam span{transform:scale(.96)}
+.tag{position:absolute;top:16px;left:16px;border:1px solid #fff8;border-radius:7px;letter-spacing:.3px;font-size:13px;padding:5px 13px;font-weight:580;color:white;background:#243650eb;box-shadow:0 2px 5px #14213a12;transition:opacity .15s}.second{left:auto;right:16px;background:#125adeee}.reveal.ui .tag{top:9%}
+#divider{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.reveal:focus-within .seam span{outline:3px solid #438afb;outline-offset:2px}
+.caption{padding:10px 2px 0;font-size:13px;color:var(--muted)}.caption span{gap:8px}.caption button{color:var(--blue)}.exit{display:none}.big{position:fixed;inset:0;z-index:12;background:#101b2bf9;border-radius:0;padding:12px}.big .reveal{width:min(calc(100vw - 24px),calc((100dvh - 24px)*1.615));max-height:calc(100dvh - 24px)}.big .ui{width:min(calc(100vw - 24px),calc((100dvh - 24px)*1.7777))}.big .exit{display:flex;position:absolute;right:24px;bottom:24px;background:#fff;color:var(--ink);width:43px;height:43px;box-shadow:0 2px 10px #1d365849;border-radius:12px}
+aside{border:1px solid var(--line);border-radius:15px;padding:clamp(19px,1.7vw,28px);display:flex;flex-direction:column;justify-content:space-between;gap:19px}aside h2{font-size:18px;letter-spacing:-.2px}.metric .line{margin-bottom:10px;font-size:14px;font-weight:580}.metric .line b{color:var(--blue);font-size:15px}.meter{display:grid;grid-template-columns:43px minmax(0,1fr) 87px;align-items:center;gap:7px;font-size:13px;color:var(--muted);margin:4px 0}.meter strong{text-align:right;font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap}.meter i{background:#f0f3f8;height:8px;border-radius:4px;overflow:hidden}.meter i::before{display:block;content:"";background:#8495ad;border-radius:4px;width:var(--pct);height:100%;transform-origin:left;animation:grow .55s var(--ease)}.meter.blue strong,.meter.blue{color:var(--blue)}.blue i::before{background:var(--blue)}
+.quality{border-top:1px solid var(--line);padding-top:16px}.quality strong{font-size:22px;line-height:1.15}.quality .readout{font-size:14px;font-weight:530}.quality p{font-size:13px;color:var(--muted);line-height:1.75;margin:10px 0 0}.quality button{margin-top:10px;font-size:13px;color:var(--blue);font-weight:550}.launch{gap:14px;margin-top:17px;padding:14px 19px;background:#f4f7fb;border-radius:10px;color:#4a607e;font-size:14px}.runtime{gap:20px}.textlink{color:var(--blue);font-weight:540;font-size:14px;white-space:nowrap;gap:4px}.textlink svg{width:16px;height:16px}
+.summary{margin-top:43px;scroll-margin-top:24px}.row h2{font-size:24px}.hint{color:var(--muted);font-size:14px;margin:6px 0 17px}.table{border:1px solid var(--line);border-radius:13px;overflow:hidden}table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}td,th{padding:15px 20px}th{font-weight:530;color:#51627a;background:#f5f8fc}td{border-top:1px solid var(--line)}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:560}td:nth-child(4){color:var(--blue);font-weight:580}td span{padding:0 8px;color:#8595ab}tr{transition:background-color .2s}tbody tr:hover{background:#f7faff}.insights,.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:28px 0 31px}.insights h3,.notes h3{font-size:16px;font-weight:600;margin-bottom:7px}.insights p,.notes p{font-size:14px;line-height:1.85;color:var(--muted)}.method{border-block:1px solid var(--line)}summary{font-weight:560;list-style:none;cursor:pointer;padding:17px 0;transition:color .18s}summary::-webkit-details-marker{display:none}summary:hover{color:var(--blue)}summary svg{transition:transform .25s}details[open] summary svg{transform:rotate(180deg)}.notes{margin-top:12px}footer{font-size:13px;color:var(--muted);padding:21px 0 32px}
+@keyframes up{from{opacity:0;transform:translateY(6px)}}@keyframes grow{from{transform:scaleX(0)}}@keyframes fade{from{opacity:0}}.intro,.picker,.pair,.launch,.summary,.notes{animation:up .4s var(--ease)}.reveal,.big{animation:fade .3s ease-out}.leaving{opacity:0;transform:translateY(2px)}#reading,.reveal{transition:opacity .14s,transform .18s}
+@media(max-width:1100px){.shell{width:94%}.pair{gap:16px}.tabs button{font-size:13px;padding:11px 12px}aside{gap:14px;padding:18px}td,th{padding:14px 12px}.insights,.notes{gap:20px}.intro{padding:24px 0 18px}.runtime{gap:10px}}
+@media(max-width:915px){.pair{grid-template-columns:1fr}.picker{flex-wrap:wrap;gap:10px}.actions{margin-left:auto}.tabs{flex:1;justify-content:space-evenly}.tabs button{flex:1;padding:11px 8px}aside{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}aside h2,.quality{grid-column:1/-1}.metric:nth-child(4){grid-column:1/-1}.insights,.notes{grid-template-columns:1fr 1fr}.launch{align-items:flex-start;flex-direction:column}.intro{align-items:flex-start;flex-direction:column;gap:12px}.quiet,.logo span{display:none}.table{overflow-x:auto}td,th{white-space:nowrap}.nav{height:63px}.intro .action{padding:7px 11px}nav{gap:14px}}
+@media(max-width:630px){.shell{width:calc(100% - 32px)}.intro h1{font-size:25px}.intro p{font-size:14px}.intro{padding:20px 0 17px}.logo{gap:7px}.logo i{width:31px;height:31px;border-radius:9px}.logo b{font-size:21px}.action{padding:8px 12px;font-size:13px}.picker{margin-bottom:9px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);width:100%;flex-basis:100%}.actions button{padding:7px 9px;font-size:12px}.viewport{border-radius:11px}.big{border-radius:0}.tag{font-size:11px;padding:2px 8px;top:8px;left:8px;border-radius:5px}.second{left:auto;right:8px}.seam span{width:34px;height:34px}.seam svg{width:19px;height:19px}.caption{font-size:12px}.caption span{gap:4px}.caption span svg{width:14px}aside{display:flex;gap:17px}.metric .line{margin-bottom:6px}.meter{margin:2px 0}.insights,.notes{grid-template-columns:1fr}.launch{font-size:13px;padding:13px 15px}.summary{margin-top:30px}.summary h2{font-size:19px}.row{gap:8px;flex-wrap:wrap}.hint{font-size:13px}.textlink{font-size:13px}.table{border:0;overflow:visible}table,tbody{display:block}thead{display:none}tr{display:grid;border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin-bottom:10px;gap:4px}td{display:flex;align-items:center;justify-content:space-between;border:0;padding:0;font-size:13px}td:first-child{font-size:15px;margin-bottom:6px}td:not(:first-child)::before{content:attr(data-label);color:var(--muted);margin-right:auto;font-weight:400}td span{padding:0 4px}footer{font-size:11px;gap:8px;flex-wrap:wrap}.big .exit{bottom:17px;right:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.intro strong{white-space:nowrap}.motion small{font-weight:400;font-size:12px;color:var(--muted)}.motion .readout{color:var(--muted);font-size:13px}.motion b{font-size:18px;margin-left:5px;color:var(--ink)}.motion .readout span:last-child b{color:var(--blue)}.picker{scroll-margin-top:16px}.meter i::before{transition:width .25s var(--ease)}.table td button{font-weight:560}
+@media(max-width:390px){.caption{font-size:11px}.picker .tabs button{padding-inline:5px}.intro p{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="shell nav">
+<div class="logo"><i><svg aria-hidden="true"
+  class="lucide lucide-box"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+  <path d="m3.3 7 8.7 5 8.7-5" />
+  <path d="M12 22V12" />
+</svg>
+</i><b>ZiYor</b><span>工业数字孪生</span></div>
+<nav><a class="quiet" href="#results">实测记录</a><a class="quiet" href="#method">测试方法</a>
+<a id="open-lite" href="./app/hse-demo/index.html?floor=3f&amp;mode=section" class="action primary" target="_blank" rel="noopener">进入演示 <svg aria-hidden="true"
+  class="lucide lucide-arrow-up-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</a></nav>
+</div></header>
+<main class="shell">
+<section class="intro"><div><h1>P1 厂房轻量化实测</h1><p id="lead"></p></div>
+<a id="watch" class="action" href="review/compare.mp4" target="_blank" rel="noopener"><svg aria-hidden="true"
+  class="lucide lucide-play"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+</svg>
+ 查看同机录屏</a></section>
+<section class="main">
+<div class="picker"><div class="tabs" role="group" id="scenes" aria-label="对比视角"></div>
+<div class="actions"><button id="layers" aria-pressed="false"><svg aria-hidden="true"
+  class="lucide lucide-layers"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+ 业务图层</button><button id="large" title="放大对比" aria-label="放大对比"><svg aria-hidden="true"
+  class="lucide lucide-expand"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m15 15 6 6" />
+  <path d="m15 9 6-6" />
+  <path d="M21 16v5h-5" />
+  <path d="M21 8V3h-5" />
+  <path d="M3 16v5h5" />
+  <path d="m3 21 6-6" />
+  <path d="M3 8V3h5" />
+  <path d="M9 9 3 3" />
+</svg>
+</button></div></div>
+<div class="pair">
+<div class="pictures">
+<div id="viewport" class="viewport" role="region" aria-label="同视角对比">
+<div class="reveal" id="reveal">
+<img id="right" draggable="false" alt="轻量版同视角实测"><img id="left" draggable="false" alt="原版同视角实测">
+<span class="tag first">原版</span><span class="tag second" id="tag">轻量版</span>
+<div class="seam"><span><svg aria-hidden="true"
+  class="lucide lucide-chevrons-left-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 7-5 5 5 5" />
+  <path d="m15 7 5 5-5 5" />
+</svg>
+</span></div>
+<input type="range" id="divider" min="0" max="100" step=".1" value="50" aria-label="原版画面占比">
+</div>
+<button class="exit" id="exit" aria-label="退出放大" title="退出放大"><svg aria-hidden="true"
+  class="lucide lucide-shrink"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m15 15 6 6m-6-6v4.8m0-4.8h4.8" />
+  <path d="M9 19.8V15m0 0H4.2M9 15l-6 6" />
+  <path d="M15 4.2V9m0 0h4.8M15 9l6-6" />
+  <path d="M9 4.2V9m0 0H4.2M9 9 3 3" />
+</svg>
+</button>
+</div>
+<div class="caption"><span><svg aria-hidden="true"
+  class="lucide lucide-move-horizontal"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m18 8 4 4-4 4" />
+  <path d="M2 12h20" />
+  <path d="m6 8-4 4 4 4" />
+</svg>
+ 拖动分隔线对比同一视角</span><button id="center">分隔线居中</button></div>
+</div>
+<aside id="reading" aria-live="polite"></aside>
+</div>
+<div class="launch"><span id="context"></span><div class="runtime"><a id="original" class="textlink" target="_blank" rel="noopener">原版截图 <svg aria-hidden="true"
+  class="lucide lucide-arrow-up-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</a><a id="lite" class="textlink" target="_blank" rel="noopener">打开轻量版 <svg aria-hidden="true"
+  class="lucide lucide-arrow-up-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</a></div></div>
+</section>
+<section class="summary" id="results"><div class="row"><h2>六个场景的实测结果</h2><a class="textlink" id="csv" href="review/trials.csv" download="P1-五轮逐次实测.csv"><svg aria-hidden="true"
+  class="lucide lucide-download"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</svg>
+ 逐次记录</a></div>
+<p class="hint">数据来自本机离线环境，每个场景各测五次取中位数。在线体验还受网络影响。箭头左侧为原版，右侧为轻量版。</p>
+<div class="table"><table><thead><tr><th>场景</th><th>可操作时间</th><th>首屏资源量</th><th>可操作时间缩短</th><th>模型区域 SSIM</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="insights">
+<article><h3>旋转与切层</h3><p id="smooth"></p></article>
+<article><h3>画质取舍</h3><p id="trade"></p></article>
+<article><h3>适用范围</h3><p>本机使用 Apple M5 Pro 和 48 GB 内存。现场低配 Windows 电脑的显存、驱动及浏览器配置仍需实机验证。报警和设备信息均为演示数据。</p></article>
+</div></section>
+<section class="method" id="method">
+<details><summary><span>测试方法与适用边界</span><svg aria-hidden="true"
+  class="lucide lucide-chevron-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg>
+</summary>
+<div class="notes">
+<article><h3>同机对照</h3><p id="setup"></p></article>
+<article><h3>计时和加载量</h3><p>从页面导航开始计时。全层以地图报告就绪、控件可用后再经过两次动画帧回调为准。报警另要求详情卡出现，视宽为 52 米。精细层计时至可见分区报告就绪并完成切换。资源量统计浏览器记录的已加载响应体，包含引擎、模型及贴图，不含请求头和解码后的内存。</p></article>
+<article><h3>旋转与切换</h3><p>每轮在全层视角连续发送 69 次方向键旋转。跳过头 5 次，记录其余 64 次浏览器帧间隔与 WebGL 绘制调用。展示各轮帧率中位数和全部有效间隔的第 95 百分位。这些数值反映浏览器响应节奏，无法单独说明显卡耗时。连续切层为单独测试。</p></article>
+<article><h3>画面复核</h3><p>同一相机、同一画幅，先核对视宽和楼层边界投影。隐藏图标和浮层，直接截取 1636 × 1013 的视口。按亮度计算 7 × 7 窗口结构相似度（SSIM），只统计任一图与其左上角底色的任一色道相差超过 8 级的像素。越接近 1，画面结构越相似。该值不能替代设备识别率、坐标精度或工程验收。</p></article>
+<article><h3>加工范围</h3><p>输入为原演示包中 P1 的 423 个楼层剖切切片。保留 Cesium、剖切高度、相机和原业务坐标。总览用 meshoptimizer 减面并保留法线和纹理信息，细节按 26 米网格划分为 64 个分区，跨度较大的构件另归一组，全部用 Draco 重编码。2D 将原尺寸底图转为 WebP。全厂三维与 ERC 编辑器未纳入本次优化。</p></article>
+<article><h3>样本范围</h3><p>对照图取每种场景首轮实测。报警视角对应 AL-1F-04 和 AL-3F-02，画质数据采用精细层就绪后的截图。两处报警点只代表本次样本。正式验证应在出现过故障的电脑上复测冷启动、连续切换和内存变化。</p></article>
+</div></details></section>
+<footer><span>ZiYor　/　模拟数据</span><span>P1 厂房　·　仅供演示</span></footer></main>
+<script>const data={"chrome":"159.0.8154.113","gpu":"ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)","rows":{"1F":{"similarity":{"ssim":0.9745492935180664,"ssimFull":0.9919191928643104,"mask":514379,"w":1636,"h":1013,"mae":1.4725581407546997,"fractionChanged20":0.030376434496742676},"model":{"floor":1,"sourceTiles":78,"groups":1,"sourceBytes":45532436,"previewBytes":8570300,"sourceTriangles":7562715,"previewTriangles":641892,"detailBytes":32968032,"detailTriangles":7374884,"detailTiles":65,"texturesBytes":3524773,"primitives":97},"original":{"trials":5,"ok":5,"ms":3323.5,"min":3314.2000000476837,"max":3465.2000000476837,"end":3323.5,"bytes":52994115,"endBytes":52994115,"tiles":0,"visible":32,"fps":59.93631766516013,"p95":18.40000009536743,"draws":320,"frames":320},"lite":{"trials":5,"ok":5,"ms":884.7000000476837,"min":824.5999999046326,"max":935.7999999523163,"end":884.7000000476837,"bytes":15999180,"endBytes":15999180,"tiles":0,"visible":32,"fps":60.04315601301608,"p95":18.799999952316284,"draws":320,"frames":320}},"2F":{"similarity":{"ssim":0.9839318990707397,"ssimFull":0.9944795111548567,"mask":518924,"w":1636,"h":1013,"mae":0.5756719708442688,"fractionChanged20":0.010693280711626365},"model":{"floor":2,"sourceTiles":108,"groups":1,"sourceBytes":49220208,"previewBytes":6690668,"sourceTriangles":10831829,"previewTriangles":666249,"detailBytes":37374496,"detailTriangles":8951843,"detailTiles":65,"texturesBytes":2453136,"primitives":72},"original":{"trials":5,"ok":5,"ms":4017,"min":3904.399999856949,"max":4033.4000000953674,"end":4017,"bytes":56892346,"endBytes":56892346,"tiles":0,"visible":15,"fps":59.964396129075894,"p95":19.09999990463257,"draws":320,"frames":320},"lite":{"trials":5,"ok":5,"ms":808.4000000953674,"min":788.7999999523163,"max":824.5,"end":808.4000000953674,"bytes":14315292,"endBytes":14315292,"tiles":0,"visible":15,"fps":60.082613604449726,"p95":18.40000009536743,"draws":320,"frames":320}},"3F":{"similarity":{"ssim":0.9435225129127502,"ssimFull":0.9820828727518618,"mask":519654,"w":1636,"h":1013,"mae":2.3924732208251953,"fractionChanged20":0.043369241841686966},"model":{"floor":3,"sourceTiles":237,"groups":1,"sourceBytes":104104712,"previewBytes":14923812,"sourceTriangles":19272646,"previewTriangles":1468757,"detailBytes":90997956,"detailTriangles":17619264,"detailTiles":65,"texturesBytes":2457993,"primitives":77},"original":{"trials":5,"ok":5,"ms":6962.199999809265,"min":6938.800000190735,"max":7065.400000095367,"end":6962.199999809265,"bytes":112315261,"endBytes":112315261,"tiles":0,"visible":14,"fps":59.97001498982422,"p95":18.5,"draws":320,"frames":320},"lite":{"trials":5,"ok":5,"ms":1227.7999999523163,"min":1199.7000000476837,"max":1283.7999999523163,"end":1227.7999999523163,"bytes":23020344,"endBytes":23020344,"tiles":0,"visible":14,"fps":60.031891947964624,"p95":18,"draws":320,"frames":320}},"plan":{"similarity":{"ssim":0.9983702898025513,"ssimFull":0.9983488048667931,"mask":733861,"w":1636,"h":1013,"mae":0.8064547181129456,"fractionChanged20":0.0},"original":{"trials":5,"ok":5,"ms":202.79999995231628,"min":197.70000004768372,"max":222.70000004768372,"end":202.79999995231628,"bytes":13055329,"endBytes":13055329,"tiles":0,"visible":32},"lite":{"trials":5,"ok":5,"ms":142.29999995231628,"min":133.29999995231628,"max":166.60000014305115,"end":142.29999995231628,"bytes":915118,"endBytes":915118,"tiles":0,"visible":32}},"alarm1":{"similarity":{"ssim":0.9995152354240417,"ssimFull":0.9994984301295065,"mask":1584256,"w":1636,"h":1013,"mae":0.05404156073927879,"fractionChanged20":0.0005415791387250545},"zoomPreview":{"ssim":0.9332036972045898,"ssimFull":0.9337240732027968,"mask":1592352,"w":1636,"h":1013,"mae":2.629610300064087,"fractionChanged20":0.0489445800928438},"original":{"trials":5,"ok":5,"ms":3374.699999809265,"min":3316.2000000476837,"max":3526.2999999523163,"end":3374.699999809265,"bytes":52994115,"endBytes":52994115,"tiles":0,"visible":32},"lite":{"trials":5,"ok":5,"ms":916.7000000476837,"min":868.4000000953674,"max":947,"end":2135.2000000476837,"bytes":15999180,"endBytes":30185340,"tiles":13,"visible":32}},"alarm3":{"similarity":{"ssim":0.9993256330490112,"ssimFull":0.9993202034601254,"mask":1623682,"w":1636,"h":1013,"mae":0.03433902934193611,"fractionChanged20":0.00021494356653581183},"zoomPreview":{"ssim":0.9727364182472229,"ssimFull":0.9727821039552569,"mask":1627371,"w":1636,"h":1013,"mae":0.8972223997116089,"fractionChanged20":0.01434522306222736},"original":{"trials":5,"ok":5,"ms":7017.400000095367,"min":7003.400000095367,"max":7258.5,"end":7017.400000095367,"bytes":112315261,"endBytes":112315261,"tiles":0,"visible":14},"lite":{"trials":5,"ok":5,"ms":1234.5999999046326,"min":1211.8999998569489,"max":1268.5999999046326,"end":3201.2999999523163,"bytes":23020344,"endBytes":46419488,"tiles":15,"visible":14}}},"switchNote":"轻量版连续切层 30 次均成功，中位用时 0.57 秒。"}, files=null;const $=id=>document.getElementById(id), rows=data.rows;
+const views={
+ '1F':['1F 总览','一层厂房总览','北侧管道、设备柜和细栏杆在远景会简化。放大后会补充所在区域的精细模型。'],
+ '2F':['2F 总览','二层厂房总览','保留主通道、分区与设备排布。细管线、重复支架和转角是近看时的复核重点。'],
+ '3F':['3F 总览','三层厂房总览','这一层的模型最重。重点对比中轴通廊两侧的密集设备、机柜表面和小型构件。'],
+ 'alarm1':['1F 温度报警','一层北侧通廊','温度探测器 04 · AL-1F-04'],
+ 'alarm3':['3F 气体报警','三层中轴通廊','有毒气体探测器 02 · AL-3F-02'],
+ 'plan':['2D 俯视','一层二维底图','沿用 4096 × 3072 底图和原投影。观察通道边缘、设备轮廓与细线位置。']
+};
+const ms=n=>(n/1000).toFixed(2)+' 秒',mib=n=>(n/1048576).toFixed(2)+' MiB',pct=(a,b)=>((1-b/a)*100).toFixed(1)+'%',fmt=n=>(n/10000).toFixed(1)+' 万',pair=(a,b,f)=>f(a)+'<span>→</span>'+f(b);
+const compact=!!files,inline=location.protocol==='file:'||compact;
+let key='3F',ui=false,preview=false,version=0;
+function meter(a,b,title,f){
+ return '<div class="metric"><div class="line"><span>'+title+'</span><b>减少 '+pct(a,b)+'</b></div>'+[a,b].map((x,i)=>'<div class="meter '+(i?'blue':'')+'"><span>'+(i?'轻量版':'原版')+'</span><i style="--pct:'+x/Math.max(a,b)*100+'%"></i><strong>'+f(x)+'</strong></div>').join('')+'</div>'
+}
+function route(k){
+ const a=k.startsWith('alarm'),id=k==='alarm1'?'AL-1F-04':'AL-3F-02';
+ return '/app/hse-demo/index.html?mode='+(k==='plan'?'2d':'section')+'&floor='+(a?id.slice(3,5).toLowerCase():k==='plan'?'1f':k.toLowerCase())+(a?'&object='+id:'')
+}
+function info(){
+ const r=rows[key],a=r.original,b=r.lite,alarm=key.startsWith('alarm');
+ const quality=preview?r.zoomPreview:r.similarity;
+ let text='<h2>'+views[key][1]+'</h2>'+meter(a.ms,b.ms,alarm?'报警点可操作':'首屏可操作',ms);
+ if(alarm&&!preview)text+=meter(a.end,b.end,'精细画面就绪',ms);
+ text+=meter(alarm&&!preview?a.endBytes:a.bytes,alarm&&!preview?b.endBytes:b.bytes,alarm&&!preview?'加载至细节就绪':'首屏资源量',mib);
+ if(r.model)text+='<div class="metric motion"><div class="line"><span>连续旋转</span><small>帧 / 秒</small></div><div class="readout"><span>原版 <b>'+a.fps.toFixed(1)+'</b></span><span>轻量版 <b>'+b.fps.toFixed(1)+'</b></span></div></div>';
+ const note=alarm?(preview?'仅轻量模式放大后会损失细管、栅栏和设备表面信息。这一档适合查看报警方向和周边分区。':'自动模式在定位后补充视野内的 '+b.tiles+' 个分区。相似度取精细层就绪后的画面。'):views[key][2];
+ text+='<div class="quality"><div class="readout"><span>'+(key==='plan'?'底图':'模型')+'区域 SSIM</span><strong>'+quality.ssim.toFixed(4)+'</strong></div><p>'+note+'</p>';
+ if(alarm&&r.zoomPreview)text+='<button id="zoom-level">'+(preview?'查看补完细节后的画面':'查看只用轻量模型的画面')+'</button>';
+ $('reading').innerHTML=text+'</div>';
+ if($('zoom-level'))$('zoom-level').onclick=()=>{preview=!preview;if(preview)ui=false;paint()};
+ $('context').textContent=alarm?views[key][2]+'　·　相机视宽 52 米　·　模拟数据':r.model?'总览三角面从 '+fmt(r.model.sourceTriangles)+' 减至 '+fmt(r.model.previewTriangles)+'，减少 '+pct(r.model.sourceTriangles,r.model.previewTriangles)+'。':'二维底图分辨率保持不变，原始 PNG 改为 WebP。';
+ $('original').href=media(key+'-original'+(ui?'-ui':'')+'.png');$('lite').href=$('open-lite').href='.'+route(key);
+ $('lite').firstChild.nodeValue=preview?'打开自动精细版 ':'打开轻量版 ';
+}
+const media=(k)=>files?files[k]:'review/'+k;
+async function paint(){
+ const n=++version, rev=$('reveal'),reading=$('reading');
+ rev.classList.add('leaving');reading.classList.add('leaving');
+ const suffix=(ui?'-ui':'')+'.png';
+ const names=[key+'-original'+suffix,key+(preview?'-preview':'-lite')+suffix];
+ const tmp=names.map(name=>{let image=new Image();image.src=media(name);return image});
+ await Promise.all([new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion:reduce)').matches?0:125)),...tmp.map(im=>im.decode().catch(()=>{}))]);
+ if(n!==version)return;
+ for(let btn of $('scenes').children)btn.setAttribute('aria-pressed',String(btn.dataset.key===key));
+ $('layers').setAttribute('aria-pressed',String(ui));
+ $('left').src=tmp[0].src;$('right').src=tmp[1].src;
+ $('tag').textContent=preview?'仅轻量模型':key.startsWith('alarm')?'轻量版 · 精细层':'轻量版';
+ rev.classList.toggle('ui',ui);$('viewport').style.backgroundColor=ui?'#f1f5fb':key==='plan'?'#abb1b5':'#e4ebef';
+ info();update();rev.classList.remove('leaving');reading.classList.remove('leaving');
+}
+function choose(k){key=k;preview=false;ui=false;$('divider').value=50;paint()}
+function update(){const v=Number($('divider').value);$('reveal').style.setProperty('--cut',v+'%');document.querySelector('.first').style.opacity=v<12?'0':'1';$('tag').style.opacity=v>80?'0':'1';$('divider').setAttribute('aria-valuetext','原版 '+v.toFixed(1)+'%，轻量版 '+(100-v).toFixed(1)+'%')}
+$('divider').oninput=update;$('center').onclick=()=>{$('divider').value=50;update()};
+$('layers').onclick=()=>{preview=false;ui=!ui;paint()};
+function large(yes){const v=$('viewport');v.classList.toggle('big',yes);document.body.style.overflow=yes?'hidden':'';$('large').setAttribute('aria-expanded',String(yes));(yes?$('divider'):$('large')).focus({preventScroll:true})}
+$('large').onclick=()=>large(true);$('exit').onclick=()=>large(false);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('viewport').classList.contains('big'))large(false)});
+Object.keys(views).forEach(k=>{
+ const btn=document.createElement('button');btn.dataset.key=k;btn.textContent=views[k][0];btn.onclick=()=>choose(k);$('scenes').append(btn);
+ const r=rows[k],a=r.original,b=r.lite;const tr=document.createElement('tr');
+ tr.innerHTML='<td><button>'+views[k][0]+'</button></td><td data-label="可操作时间">'+pair(a.ms,b.ms,ms)+'</td><td data-label="首屏资源量">'+pair(a.bytes,b.bytes,mib)+'</td><td data-label="用时缩短">'+pct(a.ms,b.ms)+'</td><td data-label="区域 SSIM">'+r.similarity.ssim.toFixed(4)+'</td>';
+ tr.querySelector('button').onclick=()=>{choose(k);document.querySelector('.picker').scrollIntoView({block:'start'})};$('rows').append(tr);
+});
+const third=rows['3F'],one=rows['1F'],a=third.original,b=third.lite;
+$('lead').innerHTML='本机实测，三层总览从 <strong>'+ms(a.ms)+'</strong> 缩短到 <strong>'+ms(b.ms)+'</strong>，首屏少加载 <strong>'+mib(a.bytes-b.bytes)+'</strong>。';
+$('smooth').textContent='三层旋转时，原版为 '+a.fps.toFixed(1)+' 帧/秒，轻量版为 '+b.fps.toFixed(1)+' 帧/秒。帧间隔 P95 分别为 '+a.p95.toFixed(1)+' 和 '+b.p95.toFixed(1)+' 毫秒。'+(data.switchNote||'两版在本机的旋转流畅度接近。');
+$('trade').textContent='三层总览变化最明显。靠近设备会加载分区细节，三楼报警点从打开到精细层就绪用时 '+ms(rows.alarm3.lite.end)+'。只用轻量模型可继续节省资源，细管和护栏会有损失。';
+$('setup').textContent='Apple M5 Pro · 48 GB · Chrome '+data.chrome+' · Metal 硬件加速 · 1920 × 1080 · DPR 1。两版使用同一台电脑、本地 HTTP 服务和同一相机，每轮交替先后次序。每次使用新的浏览器上下文，使用独立的 HTTP 缓存。公开演示已改用独立的演示坐标，截图与计时来自本地测试版本。浏览器进程与系统文件缓存可复用。五轮结果用于方案筛选。';
+document.querySelector('a[href="#method"]').onclick=()=>{document.querySelector('details').open=true};
+if(inline){$('open-lite').hidden=true;document.querySelector('.runtime').hidden=true;$('watch').hidden=compact}
+if(compact){$('csv').href=files['trials.csv']}
+info();choose('3F');
+</script>
+<!-- ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+- --
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+</body></html>
