@@ -1,4 +1,4 @@
-import {steps,time,vin,stageOf} from './process.js';
+import {steps,time,vin,stageOf,takt} from './process.js';
 const $=id=>document.getElementById(id);
 const dialog=$('dialog'),text=$('content');
 export function journal(sim,go,follow,inject,location){
@@ -11,6 +11,27 @@ export function journal(sim,go,follow,inject,location){
  $('close').onclick=close;
  dialog.onclick=e=>{if(e.target===dialog){let r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}};
  dialog.oncancel=e=>{e.preventDefault();close()};
+ function evidence(c,incident){
+  if(!incident)return '';
+  const table=(name,headers,rows)=>'<table class="review"><caption>'+name+'</caption><thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>';
+  if(incident.index===8){
+   const rows=c.log.slice(5,8).map(r=>'<tr><th scope="row">'+steps[r.index].label+'</th><td>'+time(r.start)+'</td><td>'+r.value+'</td></tr>');
+   return table('同车涂装记录 · '+c.id,['工序','进站','工艺参数'],rows);
+  }
+  // Compare only real entries from this run. A stopped cycle has a lower bound, not a final duration.
+  const rows=[];
+  for(let id=c.id-2;id<=c.id;id++){
+   const item=sim.history.get(id),r=item?.log[2];
+   if(!r)continue;
+   const alarms=item.alerts.filter(a=>a.index===2);
+   const min=takt+alarms.reduce((sum,a)=>sum+((a.cleared??sim.now)-a.at),0);
+   const elapsed=r.end?Math.round(r.end-r.start)+' 秒':'≥ '+Math.floor(min+1e-7)+' 秒';
+   const signal=alarms.length?(alarms.at(-1).cleared?'复位到位':'超时未到位'):'正常到位';
+   rows.push('<tr'+(id===c.id?' class="current"':'')+'><th scope="row">'+id+'</th><td>'+elapsed+'</td><td>'+signal+'</td></tr>');
+  }
+  const {delay}=incident.firstReview;
+  return table('OP30 连续过站 · 目标 '+takt+' 秒',['车辆尾号','本轮耗时','夹头打开信号'],rows)+'<p class="estimate">报警后第 '+delay+' 秒，按当时进度至少需 '+(takt+delay)+' 秒完成。过站后显示本轮模拟用时。</p>';
+ }
  function report(id){
   const c=sim.history.get(id);if(!c)return;
   const incident=c.alerts.at(-1),loc=stageOf(c);
@@ -21,8 +42,8 @@ export function journal(sim,go,follow,inject,location){
    const info=status||value||(end?'已完成':sim.status(i));
    return '<button class="record" data-jump="'+i+'"><strong><b>'+st.id+'</b>'+st.floor+'F '+st.name+'</strong><small>'+time(start)+' · '+seconds+' 秒</small><span class="'+(err?'alert':'')+'">'+info+(end?'':' · 进行中')+'</span></button>';
   });
-  const trace=incident?'<div class="summary"><strong class="alert">'+incident.source+' · '+incident.reason+'</strong><p>'+time(incident.at)+'　'+incident.reading+'</p><p>'+(incident.action?time(incident.cleared)+'　'+incident.action:'等待模拟处置')+'</p><p>'+(incident.index===8?'按同车时间回查前处理槽温和 pH、喷涂流量、烘干温度。记录可用于排查，原因尚未确认。':'夹头打开信号超时。查看本车焊装记录和上游等待时间。')+'</p></div>':'';
-  open('一车一档 · 模拟 VIN','<form id="find"><input aria-label="模拟 VIN 或尾号" maxlength="17" placeholder="输入模拟 VIN 或尾号" value="'+vin(c.id)+'"><button class="primary">查询</button></form><p id="result">本次演示保留最近 250 辆车，可输入末四位。</p><div class="switch"><button id="older" '+(idx===0?'disabled':'')+'>上一辆</button><strong>'+(c.finished?'已下线':steps[loc].name)+' · '+c.log.length+'/15</strong><button id="newer" '+(idx===ids.length-1?'disabled':'')+'>下一辆</button></div>'+trace+
+  const trace=incident?'<div class="summary"><strong class="alert">'+incident.source+' · '+incident.reason+'</strong><p>'+time(incident.at)+'　'+incident.reading+'</p><p>'+(incident.action?time(incident.cleared)+'　'+incident.action:'等待模拟处置')+'</p><p>'+(incident.index===8?'可按进站时间回查涂装参数，偏薄原因尚未确认。':'对照相邻车辆的过站时间和夹头信号。')+'</p></div>':'';
+  open('一车一档 · 模拟 VIN','<form id="find"><input aria-label="模拟 VIN 或尾号" maxlength="17" placeholder="输入模拟 VIN 或尾号" value="'+vin(c.id)+'"><button class="primary">查询</button></form><p id="result">本次演示保留最近 250 辆车，可输入末四位。</p><div class="switch"><button id="older" '+(idx===0?'disabled':'')+'>上一辆</button><strong>'+(c.finished?'已下线':steps[loc].name)+' · '+c.log.length+'/15</strong><button id="newer" '+(idx===ids.length-1?'disabled':'')+'>下一辆</button></div>'+trace+evidence(c,incident)+
    (!c.finished?'<button class="action" id="trackOne">跟随这辆车</button>':'')+'<h3>过站记录</h3><p>点记录可查看对应工位的当前运行画面。时间为模拟入站时刻。</p>'+values.join(''));
   $('newer').onclick=()=>report(ids[idx+1]);$('older').onclick=()=>report(ids[idx-1]);
   if($('trackOne'))$('trackOne').onclick=()=>{close();follow(id)};

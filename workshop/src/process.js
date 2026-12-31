@@ -19,7 +19,10 @@ export const steps=[
 ].map(([id,label,name,x,action,check],index)=>({id,label,name,x,action,check,index,floor:1+Math.floor(index/5),lift:index===4||index===9}));
 export const takt=60, dwell=38;
 export const vin=id=>'SIM'+String(10000000000000+id);
-export const time=s=>[Math.floor(s/3600)%24,Math.floor(s/60)%60,Math.floor(s)%60].map(x=>String(x).padStart(2,'0')).join(':');
+export const time=s=>{
+ const whole=Math.floor(s+1e-7);
+ return [Math.floor(whole/3600)%24,Math.floor(whole/60)%60,whole%60].map(x=>String(x).padStart(2,'0')).join(':');
+};
 export const ratio=t=>Math.min(1,Math.max(0,t));
 export const ease=t=>{t=ratio(t);return t*t*(3-2*t)};
 export const stageOf=c=>Math.min(14,Math.floor(c.pos/takt));
@@ -93,7 +96,9 @@ export function simulation(){
   const c=slots[index];
   alarm={index,car:c,id:c.id,at:now,reason:index===2?'夹头打开超时':'漆膜偏薄',source:index===2?'OP30-C03':'PT40',reading:index===2?'打开到位信号未返回':'膜厚 82 μm · 模拟下限 100 μm'};
   c.log[index].status=alarm.reading;c.alerts.push(alarm);
-  since=now;advance(12);blocked++;
+  since=now;advance(12);
+  alarm.firstReview={time:now,delay:Math.round(now-since)};
+  blocked++;
   return alarm;
  }
  function resolve(){
